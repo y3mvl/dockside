@@ -35,9 +35,10 @@ export function shortId(id: string, length = 12): string {
 export function formatPorts(ports: PortMapping[]): string[] {
 	const rendered = new Set<string>();
 	for (const port of ports) {
-		const ip = port.ip && port.ip !== '0.0.0.0' && port.ip !== '::' ? `${port.ip}:` : ':';
+		// No IP, `0.0.0.0` or `::` means "published on every interface": show the port alone.
+		const host = port.ip && port.ip !== '0.0.0.0' && port.ip !== '::' ? `${port.ip}:` : '';
 		rendered.add(
-			port.public ? `${ip}${port.public} → ${port.private}/${port.type}` : `${port.private}/${port.type}`
+			port.public ? `${host}${port.public} → ${port.private}/${port.type}` : `${port.private}/${port.type}`
 		);
 	}
 	return [...rendered];
