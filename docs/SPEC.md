@@ -271,7 +271,7 @@ All application endpoints live under `/api`. They are same-origin only, unauthen
 | DELETE | `/api/networks/{id}` | `DELETE /networks/{id}` | `{ ok: true }` |
 | GET | `/api/volumes` | `GET /volumes?verbose=true` | `{ volumes: VolumeSummary[] }` |
 | DELETE | `/api/volumes/{name}?force=` | `DELETE /volumes/{name}?force=` | `{ ok: true }` |
-| POST | `/api/prune` | `POST /containers|images|networks|volumes|build/prune` | `PruneResult` |
+| POST | `/api/prune` | `POST /containers\|images\|networks\|volumes\|build/prune` | `PruneResult` |
 
 ### 5.3 Endpoint contracts
 
